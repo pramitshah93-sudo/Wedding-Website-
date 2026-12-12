@@ -72,10 +72,10 @@ function EventPanel({ e }: { e: WeddingEvent }) {
   const time = effective(e).time;
   if (e.ceremonial) {
     return (
-      <article className="forest relative overflow-hidden rounded-t-[999px] px-6 pb-12 pt-24 text-center md:px-16 md:pt-28" aria-labelledby={`ev-${e.id}`}>
-        <div className="pointer-events-none absolute inset-3 rounded-t-[999px] border border-[#e2c896]/35" aria-hidden="true" />
+      <article className="forest relative overflow-hidden rounded-t-[14rem] px-6 pb-12 pt-24 text-center md:rounded-t-[22rem] md:px-16 md:pt-28" aria-labelledby={`ev-${e.id}`}>
+        <div className="pointer-events-none absolute inset-3 rounded-t-[13.3rem] border border-[#e2c896]/35 md:rounded-t-[21.3rem]" aria-hidden="true" />
         <p className="eyebrow eyebrow-light">The sacred union</p>
-        <p className="font-display mt-5 text-7xl font-light tabular-nums lining-nums text-[#f0dcb4] md:text-8xl">
+        <p className="font-display mt-5 text-7xl tabular-nums lining-nums text-[#f0dcb4] md:text-8xl">
           <time dateTime={effective(e).start}>{time}</time>
         </p>
         <h3 id={`ev-${e.id}`} className="font-display mt-4 text-5xl md:text-6xl">{e.title}</h3>
@@ -122,12 +122,10 @@ function EventPanel({ e }: { e: WeddingEvent }) {
 
 function Editorial({ day }: { day: 1 | 2 }) {
   const rows = rowsForDay(day);
-  let lastVenue: string | null = null;
   return (
     <div className="space-y-6 md:space-y-8">
-      {rows.map((row) => {
-        const venueChanged = lastVenue !== null && lastVenue !== row[0].venueId;
-        lastVenue = row[0].venueId;
+      {rows.map((row, i) => {
+        const venueChanged = i > 0 && rows[i - 1][0].venueId !== row[0].venueId;
         return (
           <div key={row[0].id}>
             {venueChanged && (

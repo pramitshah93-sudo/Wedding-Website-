@@ -274,8 +274,17 @@ html[data-intro="skip"] .opening {
   animation: opening-out 0.45s var(--ease-silk) forwards;
 }
 .opening .o-mono {
-  opacity: 0;
-  animation: o-rise 0.7s var(--ease-silk) 0.05s forwards;
+  /* not animated: it is the first thing painted (keeps Largest Contentful Paint fast) */
+}
+@keyframes o-mono {
+  from {
+    opacity: 0.2;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .opening .o-line {
   opacity: 0;
@@ -372,5 +381,16 @@ details[open] .faq-plus {
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-"] {
     animation: none !important;
+  }
+}
+
+/* Above-the-fold entrance: pure CSS, never waits for JavaScript */
+.rise {
+  animation: o-rise 0.9s var(--ease-silk) both;
+  animation-delay: var(--d, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
   }
 }

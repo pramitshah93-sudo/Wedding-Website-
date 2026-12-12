@@ -11,7 +11,7 @@ function Head({ c, center = false, light = false }: { c: Chapter; center?: boole
   return (
     <div className={center ? "text-center" : ""}>
       <div className={`reveal flex items-center gap-4 ${center ? "justify-center" : ""}`}>
-        <span className={`font-display text-5xl font-light leading-none md:text-6xl ${light ? "text-[#e2c896]" : "text-gold"}`}>{c.number}</span>
+        <span className={`font-display text-5xl leading-none md:text-6xl ${light ? "text-[#e2c896]" : "text-gold"}`}>{c.number}</span>
         <span className={`h-px w-10 ${light ? "bg-[#e2c896]/60" : "bg-gold/60"}`} aria-hidden="true" />
         <span className={`eyebrow ${light ? "eyebrow-light" : ""}`}>{c.kicker}</span>
       </div>

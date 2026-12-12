@@ -10,7 +10,7 @@ import { MotionObserver } from "@/components/Motion";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -52,6 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable} ${gujarati.variable} ${devanagari.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <link rel="preload" as="image" href="/brand/logo-360.webp" type="image/webp" fetchPriority="high" />
         <noscript>
           <style>{`.opening{display:none}`}</style>
         </noscript>

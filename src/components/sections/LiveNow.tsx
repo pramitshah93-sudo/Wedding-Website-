@@ -17,7 +17,7 @@ export function LiveNow() {
 
   if (phase.kind === "post") {
     return (
-      <section aria-labelledby="forever-title" className="forest px-6 py-24 text-center md:py-32">
+      <section aria-labelledby="forever-title" className="forest px-6 pb-24 pt-32 text-center md:pb-32 md:pt-40">
         <p className="eyebrow eyebrow-light">{site.dates.short}</p>
         <h2 id="forever-title" className="font-display mt-5 text-5xl italic md:text-7xl">{memoryBook.title}</h2>
         <GoldRule light className="mt-8" />
@@ -40,7 +40,7 @@ export function LiveNow() {
   const venueNames = [...new Set(todays.map((e) => venues[e.venueId].name))];
 
   return (
-    <section aria-labelledby="live-title" className="forest px-5 py-14 md:py-20">
+    <section aria-labelledby="live-title" className="forest px-5 pb-14 pt-24 md:pb-20 md:pt-32">
       <div className="mx-auto max-w-4xl">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <p className="eyebrow eyebrow-light">

@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 
 export const navLinks = [
   { href: "/", label: "Home" },
@@ -23,7 +22,6 @@ const moreLinks = [
 export function Header({ banner }: { banner?: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -32,7 +30,6 @@ export function Header({ banner }: { banner?: React.ReactNode }) {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -53,7 +50,7 @@ export function Header({ banner }: { banner?: React.ReactNode }) {
     >
       {banner}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[4.5rem] md:px-8">
-        <Link href="/" className="font-display text-[1.45rem] italic leading-none text-forest" aria-label="Pramit and Rupali — home">
+        <Link href="/" className="font-display text-[1.45rem] italic leading-none text-forest">
           Pramit <span className="text-gold-ink not-italic">&amp;</span> Rupali
         </Link>
 
@@ -89,7 +86,7 @@ export function Header({ banner }: { banner?: React.ReactNode }) {
             <ul className="space-y-1">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="font-display block py-2.5 text-[2rem] leading-tight text-forest">
+                  <Link href={l.href} onClick={() => setOpen(false)} className="font-display block py-2.5 text-[2rem] leading-tight text-forest">
                     {l.label}
                   </Link>
                 </li>
@@ -99,7 +96,7 @@ export function Header({ banner }: { banner?: React.ReactNode }) {
             <ul className="space-y-1">
               {moreLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="block py-2.5 text-base font-medium text-ink">
+                  <Link href={l.href} onClick={() => setOpen(false)} className="block py-2.5 text-base font-medium text-ink">
                     {l.label}
                   </Link>
                 </li>

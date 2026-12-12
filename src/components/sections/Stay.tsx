@@ -14,7 +14,7 @@ function HotelRow({ h, i }: { h: Hotel; i: number }) {
   const hasDetails = h.address || h.checkIn || h.checkOut || h.hospitalityContact || h.transport || h.instructions || h.mapsUrl;
   return (
     <li className="reveal grid grid-cols-[2.75rem_1fr] items-baseline gap-x-4 gap-y-4 border-t border-forest/15 py-8 md:grid-cols-[5rem_1fr_auto] md:py-9" style={{ ["--d" as string]: `${i * 0.1}s` }}>
-      <span className="font-display text-4xl font-light text-gold">0{i + 1}</span>
+      <span className="font-display text-4xl text-gold">0{i + 1}</span>
       <div>
         {h.photo && (
           <div className="relative mb-5 aspect-[16/9] max-w-md overflow-hidden rounded-[2px]">

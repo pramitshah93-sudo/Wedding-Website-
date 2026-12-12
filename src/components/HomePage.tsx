@@ -15,14 +15,15 @@ import { Venues } from "./sections/Venues";
 import { Stay } from "./sections/Stay";
 import { FAQ, Coordination } from "./sections/Guide";
 import { Closing } from "./sections/Closing";
+import { HideAfterWedding } from "./HideAfterWedding";
 
 /** The full invitation, in order. Used by "/" and the protected "/review". */
 export function HomePage({ withOpening = true }: { withOpening?: boolean }) {
   return (
     <>
       {withOpening && features.openingInvitation && <Opening />}
-      <Hero />
       <LiveNow />
+      <Hero />
       <Invitation />
       <Countdown />
       <ThreeCities />
@@ -35,9 +36,13 @@ export function HomePage({ withOpening = true }: { withOpening?: boolean }) {
       <Gallery />
       <PRArchive />
       <Venues />
-      <Stay />
+      <HideAfterWedding>
+        <Stay />
+      </HideAfterWedding>
       <FAQ />
-      <Coordination />
+      <HideAfterWedding>
+        <Coordination />
+      </HideAfterWedding>
       <Closing />
     </>
   );

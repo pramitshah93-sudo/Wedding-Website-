@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { heroPhotoId } from "@/content/photos";
@@ -11,27 +10,27 @@ export function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-40 h-[30rem] w-[30rem] rounded-full bg-blush/50 blur-3xl lg:top-10 lg:h-[46rem] lg:w-[46rem] lg:bg-blush/60" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-9 px-5 pb-16 md:px-8 lg:min-h-[calc(100dvh-1rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-20">
         <div className="order-1 text-center lg:text-left">
-          <Image
-            src="/brand/logo.png"
+          {/* eslint-disable-next-line @next/next/no-img-element -- same small file as the opening */}
+          <img
+            src="/brand/logo-360.webp"
             alt="Official wedding monogram of Pramit and Rupali with #WrittenInFate"
-            width={140}
-            height={140}
-            className="reveal mx-auto h-20 w-20 md:h-28 md:w-28 lg:mx-0 lg:-ml-2"
-            preload
+            width={112}
+            height={112}
+            className="rise mx-auto h-20 w-20 md:h-28 md:w-28 lg:mx-0 lg:-ml-2"
           />
-          <p className="reveal eyebrow mt-4 lg:mt-5" style={{ ["--d" as string]: "0.1s" }}>
+          <p className="rise eyebrow mt-4 lg:mt-5" style={{ ["--d" as string]: "0.1s" }}>
             The Wedding Celebration of
           </p>
-          <h1 id="hero-title" className="reveal font-display mt-4 text-[3.6rem] leading-[0.95] text-forest sm:text-7xl lg:text-[6.6rem]" style={{ ["--d" as string]: "0.2s" }}>
+          <h1 id="hero-title" className="rise font-display mt-4 text-[3.6rem] leading-[0.95] text-forest sm:text-7xl lg:text-[6.6rem]" style={{ ["--d" as string]: "0.2s" }}>
             <span className="block">Pramit</span>
             <span className="block sm:pl-16 lg:pl-28">
-              <span className="mr-3 font-light italic text-gold-ink">&amp;</span>Rupali
+              <span className="mr-3 italic text-gold-ink">&amp;</span>Rupali
             </span>
           </h1>
-          <p className="reveal font-display mt-6 text-2xl italic text-muted md:text-[1.7rem]" style={{ ["--d" as string]: "0.35s" }}>
+          <p className="rise font-display mt-6 text-2xl italic text-muted md:text-[1.7rem]" style={{ ["--d" as string]: "0.35s" }}>
             {site.lines.brand}
           </p>
-          <div className="reveal mt-6 flex items-center justify-center gap-4 lg:mt-7 lg:justify-start" style={{ ["--d" as string]: "0.45s" }}>
+          <div className="rise mt-6 flex items-center justify-center gap-4 lg:mt-7 lg:justify-start" style={{ ["--d" as string]: "0.45s" }}>
             <span className="hidden h-px w-10 bg-gold sm:block" aria-hidden="true" />
             <p className="text-[0.95rem] font-medium tracking-[0.12em] text-forest">
               <span className="block whitespace-nowrap sm:inline">{site.dates.short}</span>
@@ -40,16 +39,16 @@ export function Hero() {
             </p>
             <span className="hidden h-px w-10 bg-gold sm:block lg:hidden" aria-hidden="true" />
           </div>
-          <div className="reveal mt-9 hidden flex-wrap gap-3 lg:flex" style={{ ["--d" as string]: "0.55s" }}>
+          <div className="rise mt-9 hidden flex-wrap gap-3 lg:flex" style={{ ["--d" as string]: "0.55s" }}>
             <Link href="#invitation" className="btn btn-primary">Explore Our Celebration</Link>
             <Link href="/schedule" className="btn btn-ghost">View Wedding Schedule</Link>
           </div>
         </div>
 
         <div className="order-2 mx-auto w-full max-w-[19rem] sm:max-w-[24rem] lg:max-w-[30rem]">
-          <div className="reveal relative" style={{ ["--d" as string]: "0.3s" }}>
+          <div className="rise relative" style={{ ["--d" as string]: "0.3s" }}>
             <span className="arch-outline" aria-hidden="true" />
-            <div className="reveal-photo arch is-visible relative aspect-[3/4] w-full shadow-[0_30px_60px_-30px_rgba(41,44,37,0.45)]">
+            <div className="arch relative aspect-[3/4] w-full shadow-[0_30px_60px_-30px_rgba(41,44,37,0.45)]">
               <Photo id={heroPhotoId} sizes="(min-width:1024px) 30rem, 90vw" className="absolute inset-0" preload />
             </div>
             <p className="font-display absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-ivory px-5 text-lg italic text-rose-ink">

@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 function Unit({ value, label }: { value: number | null; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="font-display tabular-nums lining-nums text-[3.2rem] font-light leading-none text-ivory sm:text-7xl md:text-[5.5rem]" aria-hidden="true">
+      <span className="font-display tabular-nums lining-nums text-[3.2rem] leading-none text-ivory sm:text-7xl md:text-[5.5rem]" aria-hidden="true">
         {value === null ? "··" : String(value).padStart(2, "0")}
       </span>
       <span className="mt-3 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-[#e2c896]">{label}</span>
@@ -22,7 +22,7 @@ export function Countdown() {
   const now = useNow(1000);
   if (now !== null && phaseAt(now).kind !== "before") return null;
   const r = now === null ? null : remaining(milestones.celebrationsBegin, now);
-  const sep = <span className="font-display pt-3 text-3xl font-light text-gold md:pt-6 md:text-5xl" aria-hidden="true">·</span>;
+  const sep = <span className="font-display pt-3 text-3xl text-gold md:pt-6 md:text-5xl" aria-hidden="true">·</span>;
   return (
     <section id="countdown" aria-labelledby="countdown-title" className="forest relative overflow-hidden px-5 py-20 text-center md:py-28">
       <svg aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" className="draw absolute inset-x-0 top-10 h-24 w-full opacity-70">

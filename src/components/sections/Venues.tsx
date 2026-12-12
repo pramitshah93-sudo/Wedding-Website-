@@ -11,7 +11,7 @@ function VenueBlock({ v, index }: { v: Venue; index: number }) {
           <Photo id={v.photo} sizes="(min-width:768px) 40vw, 90vw" className="absolute inset-0" />
         </div>
       )}
-      <p className="font-display text-6xl font-light leading-none text-gold">0{index + 1}</p>
+      <p className="font-display text-6xl leading-none text-gold">0{index + 1}</p>
       <h3 id={`venue-${v.id}`} className="font-display mt-3 text-[2.6rem] leading-none text-forest md:text-5xl">
         {v.name}
       </h3>

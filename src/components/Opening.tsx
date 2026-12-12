@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
 
@@ -27,7 +26,8 @@ export function Opening() {
     <div ref={ref} className="opening linen" aria-hidden="true">
       <div className="flex flex-col items-center px-6 text-center">
         <div className="o-mono">
-          <Image src="/brand/logo.png" alt="" width={168} height={168} className="h-36 w-36 md:h-44 md:w-44" preload />
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny pre-sized file, painted first */}
+          <img src="/brand/logo-360.webp" alt="" width={176} height={176} className="h-36 w-36 md:h-44 md:w-44" fetchPriority="high" decoding="sync" />
         </div>
         <svg viewBox="0 0 300 10" className="mt-2 h-2.5 w-56" aria-hidden="true">
           <path className="thread" pathLength={1} d="M2 5C60 1 100 9 150 5S240 1 298 5" />
